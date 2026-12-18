@@ -3,15 +3,18 @@
   <div class="scroll-fade-in photo group m-4 flex w-fit max-w-80 hover:before:left-0 hover:before:top-0 sm:m-8 md:m-0">
     <img
       class="border-[6px] border-primary object-cover grayscale transition-all duration-300 group-hover:grayscale-0 sm:border-secondary"
-      src="./assets/images/intramuros.jpg"
-      alt="Daniel photo" />
+      src="./assets/images/intramuros.webp"
+        width="400"
+        height="600"
+        loading="lazy"
+      alt="Daniel Rodríguez standing outdoors" />
   </div>
   <div class="scroll-fade-in flex flex-col justify-center sm:max-w-[400px]">
     <h2 class="title mb-10 flex w-fit text-2xl text-primary lg:text-3xl">About me</h2>
     <div class="flex flex-col gap-4">
       <p>
-        I'm Daniel, an Angular Front-end developer based in Colombia. My Love for coding started at a young age when I
-        realized I could make things come to life with it.
+        I'm Daniel, a Senior Front-end Engineer specialized in Angular, based in Colombia. My love for coding started at
+        a young age when I realized I could make things come to life with it.
       </p>
       <p>
         I've had the opportunity to work in large companies that provide software services to clients around the world.
@@ -25,7 +28,7 @@
             <img
               class="peer h-6 transition-all hover:scale-110 lg:h-7"
               [src]="'/assets/icons/' + skill.icon"
-              [alt]="skill.icon" />
+              alt="" />
             <span class="text-sm peer-hover:text-primary">{{ skill.label }}</span>
           </li>
         }

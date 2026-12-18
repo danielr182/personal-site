@@ -3,11 +3,10 @@ import { Section } from '../../../core/enums/section.enum';
 import { ScreenUtils } from '../../../core/utils/screen-utils';
 
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [],
-  templateUrl: './contact.component.html',
-  styleUrl: './contact.component.scss',
+    selector: 'app-contact',
+    imports: [],
+    templateUrl: './contact.component.html',
+    styleUrl: './contact.component.scss'
 })
 export class ContactComponent {
   gotoHome(): void {

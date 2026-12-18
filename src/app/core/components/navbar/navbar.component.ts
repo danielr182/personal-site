@@ -5,18 +5,22 @@ import { CommonModule } from '@angular/common';
 import { ClickOutsideDirective } from '../../../shared/directives/click-outside.directive';
 
 @Component({
-  selector: 'app-navbar',
-  standalone: true,
-  imports: [CommonModule, ClickOutsideDirective],
-  templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.scss',
+    selector: 'app-navbar',
+    imports: [CommonModule, ClickOutsideDirective],
+    templateUrl: './navbar.component.html',
+    styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
-  @HostListener('window:scroll', ['$event'])
-  onScroll(event: PointerEvent) {
+  @HostListener('window:scroll')
+  onScroll() {
     const currentScrollPos = window.scrollY;
     this.isNavbarDisplayed = currentScrollPos <= 0 || this.prevScrollpos > currentScrollPos;
     this.prevScrollpos = currentScrollPos;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.onOutsideMenuClick();
   }
 
   prevScrollpos = window.scrollY;

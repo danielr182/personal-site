@@ -1,23 +1,13 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { FooterComponent } from './footer.component';
 
 describe('FooterComponent', () => {
-  let component: FooterComponent;
-  let fixture: ComponentFixture<FooterComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [FooterComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(FooterComponent);
-    component = fixture.componentInstance;
+  it('should show the current year and link to the repository', () => {
+    const fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
-  });
+    const link = (fixture.nativeElement as HTMLElement).querySelector('a')!;
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(link.textContent).toContain(`© ${new Date().getFullYear()}`);
+    expect(link.getAttribute('href')).toBe('https://github.com/danielr182/personal-site');
   });
 });

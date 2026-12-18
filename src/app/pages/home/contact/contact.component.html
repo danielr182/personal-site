@@ -9,18 +9,21 @@
         daniel.rodriguez182&#64;gmail.com
       </a>
     </div>
-    <a href="mailto:daniel.rodriguez182@gmail.com" class="flex h-60 max-w-80 flex-1 cursor-pointer justify-center">
+    <a
+      href="mailto:daniel.rodriguez182@gmail.com"
+      tabindex="-1"
+      aria-hidden="true"
+      class="flex h-60 max-w-80 flex-1 cursor-pointer justify-center">
       <img
         class="card size-full border object-cover grayscale transition-all duration-300 hover:scale-105"
-        src="/assets/images/coding.jpg"
-        alt="Person coding" />
+        src="/assets/images/coding.webp"
+        alt=""
+        loading="lazy" />
     </a>
   </div>
-  <a class="absolute -bottom-5 left-0 flex w-full justify-center">
-    <img
-      class="h-10 cursor-pointer rounded border border-primary bg-main transition-all hover:scale-125"
-      (click)="gotoHome()"
-      src="/assets/icons/double-chevron-up.svg"
-      alt="up-arrow to go up" />
-  </a>
+  <div class="absolute -bottom-5 left-0 flex w-full justify-center">
+    <button type="button" aria-label="Back to top" class="transition-all hover:scale-125" (click)="gotoHome()">
+      <img class="h-10 rounded border border-primary bg-main" src="/assets/icons/double-chevron-up.svg" alt="" />
+    </button>
+  </div>
 </article>

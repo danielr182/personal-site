@@ -5,7 +5,7 @@
       <li
         class="scroll-fade-in card-item group flex flex-col-reverse md:grid md:grid-cols-12 md:grid-rows-1 md:items-center">
         <div class="card-text z-[1] rounded-sm bg-main/90 md:z-auto md:bg-transparent md:group-even:text-end">
-          <h2 class="px-6 pt-8 text-xl font-bold text-[#F5B003] md:px-2 md:pb-4 md:text-2xl">{{ myWork.name }}</h2>
+          <h3 class="px-6 pt-8 text-xl font-bold text-[#F5B003] md:px-2 md:pb-4 md:text-2xl">{{ myWork.name }}</h3>
           <p class="card relative z-[9] p-6 md:bg-main/90">
             {{ myWork.description }}
           </p>
@@ -19,22 +19,32 @@
             <ul class="flex gap-4 md:group-even:justify-end">
               @for (link of myWork.links; track $index) {
                 <li>
-                  <a [href]="link.url" target="_blank">
+                  <a
+                    [href]="link.url"
+                    [attr.aria-label]="myWork.name + ': ' + link.label"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     <img
                       class="h-5 transition-all hover:scale-125"
                       [src]="'/assets/icons/' + link.icon"
-                      [alt]="link.icon" />
+                      alt="" />
                   </a>
                 </li>
               }
             </ul>
           </div>
         </div>
-        <a class="card-img content-end" [href]="myWork.url" target="_blank">
+        <a
+          class="card-img content-end"
+          [href]="myWork.url"
+          [attr.aria-label]="'Open ' + myWork.name"
+          target="_blank"
+          rel="noopener noreferrer">
           <img
             class="card rounded-sm object-cover grayscale transition-all duration-300 hover:scale-110 hover:grayscale-0"
             [src]="'./assets/images/' + myWork.image"
-            [alt]="'website ' + myWork.image" />
+            [alt]="'Screenshot of ' + myWork.name"
+            loading="lazy" />
         </a>
       </li>
     }

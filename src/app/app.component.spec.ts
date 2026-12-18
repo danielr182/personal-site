@@ -1,29 +1,15 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'personal-site' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('personal-site');
-  });
-
-  it('should render title', () => {
+  it('should render the navbar and the footer', () => {
+    TestBed.configureTestingModule({ imports: [AppComponent], providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, personal-site');
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('app-navbar nav')).not.toBeNull();
+    expect(element.querySelector('app-footer')?.textContent).toContain('Daniel Rodríguez');
   });
 });

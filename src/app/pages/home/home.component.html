@@ -11,11 +11,17 @@
         <span class="text-3xl text-primary sm:text-5xl">Daniel Rodríguez</span>
       </h1>
       <p class="animate-fade-up animate-fade-up-delay-1 text-xl sm:text-3xl">
-        An Angular Front-end developer with a great passion for coding.
+        Senior Front-end Engineer specialized in Angular. I lead teams that modernize legacy apps and build reusable
+        libraries.
       </p>
     </div>
     <div>
-      <a (click)="goToAboutSection()" class="btn-primary animate-fade-up animate-fade-up-delay-2">About me</a>
+      <a
+          [href]="'#' + section.about"
+          (click)="goToAboutSection(); $event.preventDefault()"
+          class="btn-primary animate-fade-up animate-fade-up-delay-2">
+          About me
+        </a>
     </div>
     <div class="animate animate-fade-in absolute bottom-4 w-full">
       <app-social-media-banner
