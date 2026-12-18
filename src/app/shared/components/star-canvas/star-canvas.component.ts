@@ -1,61 +1,79 @@
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, ViewChild } from '@angular/core';
 
 @Component({
-  selector: 'app-star-canvas',
-  standalone: true,
-  imports: [],
-  templateUrl: './star-canvas.component.html',
-  styleUrl: './star-canvas.component.scss',
+    selector: 'app-star-canvas',
+    imports: [],
+    templateUrl: './star-canvas.component.html',
+    styleUrl: './star-canvas.component.scss'
 })
-export class StarCanvasComponent implements AfterViewInit {
-  @ViewChild('canvasRef', { static: false }) canvasRef!: ElementRef;
-  screenHeight = window.innerHeight;
-  screenWidth = window.innerWidth;
+export class StarCanvasComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('canvasRef', { static: false }) canvasRef!: ElementRef<HTMLCanvasElement>;
 
-  private animateInterval!: ReturnType<typeof setInterval>;
+  private readonly frameDuration = 1000 / 60;
+  private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private context!: CanvasRenderingContext2D;
-  private numStars!: number;
-  private fps = 60;
+  private frameId?: number;
+  private lastFrame = 0;
+  private width = 0;
+  private height = 0;
   private stars: Star[] = [];
 
   ngAfterViewInit(): void {
+    this.context = this.canvasRef.nativeElement.getContext('2d')!;
     this.render();
+    if (!this.reducedMotion) {
+      this.frameId = requestAnimationFrame(this.animate);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.frameId !== undefined) {
+      cancelAnimationFrame(this.frameId);
+    }
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    // Mobile browsers change only the height when the address bar collapses
+    if (window.innerWidth !== this.width) {
+      this.render();
+    }
   }
 
   // Create all the stars
   private render(): void {
-    this.numStars = Math.round((this.screenHeight * this.screenWidth) / 10000);
-    const canvasEl = this.canvasRef.nativeElement;
-    canvasEl.setAttribute('height', this.screenHeight);
-    canvasEl.setAttribute('width', this.screenWidth);
-    this.context = canvasEl.getContext('2d');
-    for (let i = 0; i < this.numStars; i++) {
-      const x = Math.round(Math.random() * this.screenWidth);
-      const y = Math.round(Math.random() * this.screenHeight);
-      const length = 1 + Math.random() * 1.5;
-      const opacity = Math.random();
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    const canvas = this.canvasRef.nativeElement;
+    canvas.width = this.width;
+    canvas.height = this.height;
 
-      // Create a new star and draw
-      const star = new Star(x, y, length, opacity);
+    const numStars = Math.round((this.height * this.width) / 10000);
+    this.stars = Array.from(
+      { length: numStars },
+      () =>
+        new Star(
+          Math.round(Math.random() * this.width),
+          Math.round(Math.random() * this.height),
+          1 + Math.random() * 1.5,
+          Math.random(),
+        ),
+    );
+    this.drawStars();
+  }
 
-      // Add the the stars array
-      this.stars.push(star);
+  // requestAnimationFrame pauses on hidden tabs; the check caps high refresh rate screens at 60 fps
+  private readonly animate = (time: number): void => {
+    this.frameId = requestAnimationFrame(this.animate);
+    if (time - this.lastFrame >= this.frameDuration - 1) {
+      this.lastFrame = time;
+      this.drawStars();
     }
+  };
 
-    this.animateInterval = setInterval(this.animate.bind(this), 1000 / this.fps);
-  }
-
-  /* Animate the canvas */
-  private animate(): void {
-    this.context.clearRect(0, 0, this.screenWidth, this.screenHeight);
-    this.stars.forEach((star: Star) => {
-      star.draw(this.context, this.screenWidth, this.screenHeight);
-    });
-  }
-
-  /* stop Animation */
-  private stopAnimation(): void {
-    clearInterval(this.animateInterval);
+  private drawStars(): void {
+    this.context.clearRect(0, 0, this.width, this.height);
+    this.stars.forEach((star) => star.draw(this.context, this.width, this.height));
   }
 }
 

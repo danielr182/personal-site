@@ -1,21 +1,20 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-about',
-  standalone: true,
-  imports: [],
-  templateUrl: './about.component.html',
-  styleUrl: './about.component.scss',
+    selector: 'app-about',
+    imports: [],
+    templateUrl: './about.component.html',
+    styleUrl: './about.component.scss'
 })
 export class AboutComponent {
   readonly skills: { icon: string; label: string }[] = [
     {
       icon: 'javascript.svg',
-      label: 'Javascript',
+      label: 'JavaScript',
     },
     {
       icon: 'typescript.svg',
-      label: 'Typescript',
+      label: 'TypeScript',
     },
     {
       icon: 'html.svg',
