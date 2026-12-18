@@ -25,7 +25,7 @@
               [attr.aria-controls]="'experience-detail-' + $index"
               (click)="toggleWorkExperience(workExperience)">
               <span class="text-xl font-bold text-[#F5B003] group-hover/toggle:font-black md:text-2xl">
-                {{ workExperience.startMonth }} {{ workExperience.startYear }}
+                <span class="whitespace-nowrap">{{ periodStart(workExperience) }}</span>&ngsp;<span class="whitespace-nowrap">{{ periodEnd(workExperience) }}</span>
               </span>
               <span class="text-primary/80">{{ workExperience.jobTitle }}</span>
               <span class="text-primary/80">at {{ workExperience.company }}</span>
@@ -39,13 +39,22 @@
           [id]="'experience-detail-' + $index"
           class="col-span-2 grid transition-all duration-500"
           [ngClass]="workExperience.isCollapsed ? 'invisible grid-rows-[0fr]' : 'visible grid-rows-[1fr]'">
-          <div class="overflow-hidden">
-            <ul
-              class="mt-4 flex list-inside list-disc flex-col gap-3 pr-1 marker:text-primary md:group-odd/timeline:text-end">
+          <div class="overflow-hidden md:group-odd/timeline:text-end">
+            <ul class="mt-4 flex list-inside list-disc flex-col gap-3 pr-1 marker:text-primary">
               @for (activity of workExperience.activities; track $index) {
                 <li>{{ activity }}</li>
               }
             </ul>
+            @if (workExperience.industries) {
+              <p class="mt-4 text-xs text-primary/80">
+                <span class="font-bold">Industry:</span> {{ workExperience.industries }}
+              </p>
+            }
+            @if (workExperience.technologies?.length) {
+              <p class="mt-2 text-xs text-primary/80">
+                <span class="font-bold">Technologies:</span> {{ workExperience.technologies!.join(', ') }}
+              </p>
+            }
           </div>
         </div>
       </li>

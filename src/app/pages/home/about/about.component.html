@@ -1,38 +1,49 @@
-<article
-  class="card flex h-fit w-full flex-col items-center justify-center gap-8 rounded-md bg-white/10 p-8 sm:gap-20 md:p-24 md:pr-20 lg:flex-row 2xl:gap-32">
-  <div class="scroll-fade-in photo group m-4 flex w-fit max-w-80 hover:before:left-0 hover:before:top-0 sm:m-8 md:m-0">
-    <img
-      class="border-[6px] border-primary object-cover grayscale transition-all duration-300 group-hover:grayscale-0 sm:border-secondary"
-      src="./assets/images/intramuros.webp"
+<article class="card flex h-fit w-full flex-col gap-14 rounded-md bg-white/10 p-8 md:p-24 md:pr-20">
+  <div class="flex flex-col items-center justify-center gap-8 sm:gap-20 lg:flex-row 2xl:gap-32">
+    <div
+      class="scroll-fade-in photo group m-4 flex w-fit max-w-80 hover:before:left-0 hover:before:top-0 sm:m-8 md:m-0">
+      <img
+        class="border-[6px] border-primary object-cover grayscale transition-all duration-300 group-hover:grayscale-0 sm:border-secondary"
+        src="./assets/images/intramuros.webp"
         width="400"
         height="600"
         loading="lazy"
-      alt="Daniel Rodríguez standing outdoors" />
-  </div>
-  <div class="scroll-fade-in flex flex-col justify-center sm:max-w-[400px]">
-    <h2 class="title mb-10 flex w-fit text-2xl text-primary lg:text-3xl">About me</h2>
-    <div class="flex flex-col gap-4">
-      <p>
-        I'm Daniel, a Senior Front-end Engineer specialized in Angular, based in Colombia. My love for coding started at
-        a young age when I realized I could make things come to life with it.
-      </p>
-      <p>
-        I've had the opportunity to work in large companies that provide software services to clients around the world.
-      </p>
-      <p>When I'm not at my computer I like to spend my time hiking, trekking, or mountain biking.</p>
-      <p>I've worked with these technologies:</p>
-      <ul
-        class="mt-4 grid list-none gap-x-10 gap-y-4 min-[0px]:grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5">
-        @for (skill of skills; track $index) {
-          <li class="flex cursor-default flex-col items-center">
-            <img
-              class="peer h-6 transition-all hover:scale-110 lg:h-7"
-              [src]="'/assets/icons/' + skill.icon"
-              alt="" />
-            <span class="text-sm peer-hover:text-primary">{{ skill.label }}</span>
-          </li>
-        }
-      </ul>
+        alt="Daniel Rodríguez standing outdoors" />
+    </div>
+    <div class="scroll-fade-in flex flex-col justify-center sm:max-w-[400px]">
+      <h2 class="title mb-10 flex w-fit text-2xl text-primary lg:text-3xl">About me</h2>
+      <div class="flex flex-col gap-4">
+        <p>
+          I'm Daniel, a Senior Software Engineer based in Bogotá, Colombia. My love for coding started at a young age
+          when I realized I could make things come to life with it.
+        </p>
+        <p>
+          I've had the opportunity to work in large companies that provide software services to clients around the
+          world.
+        </p>
+        <p>
+          Today I build products with React, Next.js and AI-assisted workflows, backed by ten years of Angular
+          experience modernizing large platforms with WCAG accessibility standards.
+        </p>
+        <p>
+          When I'm not at my computer I like to spend my time hiking, trekking, mountain biking or playing video games.
+        </p>
+      </div>
     </div>
   </div>
+
+  <section class="scroll-fade-in" aria-labelledby="technologies-title">
+    <h3 id="technologies-title" class="mb-8 text-center text-xl text-primary">Technologies</h3>
+    <ul class="flex list-none flex-wrap justify-center gap-3">
+      @for (skill of skills; track skill.label) {
+        <li
+          class="flex cursor-default items-center gap-2 rounded border border-white/15 bg-black/20 px-3 py-1.5 text-sm transition-colors hover:border-primary hover:text-primary">
+          @if (skill.icon) {
+            <img class="size-5" [src]="'/assets/icons/' + skill.icon" alt="" />
+          }
+          {{ skill.label }}
+        </li>
+      }
+    </ul>
+  </section>
 </article>

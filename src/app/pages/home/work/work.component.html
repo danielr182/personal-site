@@ -16,18 +16,23 @@
                 <li class="z-[9]">{{ technology }}</li>
               }
             </ul>
-            <ul class="flex gap-4 md:group-even:justify-end">
+            <ul class="flex flex-wrap gap-x-5 gap-y-2 md:group-even:justify-end">
               @for (link of myWork.links; track $index) {
                 <li>
                   <a
                     [href]="link.url"
                     [attr.aria-label]="myWork.name + ': ' + link.label"
+                    [attr.title]="link.label"
+                    class="group/link flex items-center gap-2"
                     target="_blank"
                     rel="noopener noreferrer">
                     <img
-                      class="h-5 transition-all hover:scale-125"
+                      class="h-5 transition-all group-hover/link:scale-125"
                       [src]="'/assets/icons/' + link.icon"
                       alt="" />
+                    @if (link.text) {
+                      <span class="text-xs transition-colors group-hover/link:text-primary">{{ link.text }}</span>
+                    }
                   </a>
                 </li>
               }

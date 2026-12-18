@@ -10,19 +10,18 @@ describe('AboutComponent', () => {
     element = fixture.nativeElement;
   });
 
-  it('should list every skill with its name', () => {
-    const labels = Array.from(element.querySelectorAll('li span'), (span) => span.textContent);
+  it('should list the skills in a single group, most relevant first', () => {
+    const labels = Array.from(element.querySelectorAll('section li'), (item) => item.textContent!.trim());
 
-    expect(labels.length).toBe(10);
-    expect(labels).toContain('JavaScript');
-    expect(labels).toContain('TypeScript');
-    expect(labels).toContain('Angular');
+    expect(labels.slice(0, 5)).toEqual(['Angular', 'React', 'Next.js', 'TypeScript', 'JavaScript']);
+    expect(labels).toContain('Claude Code');
+    expect(new Set(labels).size).toBe(labels.length);
   });
 
   it('should describe the photo and keep skill icons decorative', () => {
     expect(element.querySelector('img[src*="intramuros"]')?.getAttribute('alt')).toContain('Daniel');
-    const icons = element.querySelectorAll('li img');
-    expect(icons.length).toBe(10);
+    const icons = element.querySelectorAll('section li img');
+    expect(icons.length).toBe(18);
     icons.forEach((icon) => expect(icon.getAttribute('alt')).toBe(''));
   });
 });

@@ -39,6 +39,24 @@ describe('WorkComponent', () => {
     });
   });
 
+  it('should show Mawish first, with its landing page and its staff dashboard', () => {
+    const [mawish] = component.myWorks;
+
+    expect(mawish.name).toBe('Mawish');
+    expect(mawish.links.map((link) => link.url)).toEqual(['https://mawish.co/', 'https://dashboard.mawish.co/']);
+    expect(new Set(mawish.links.map((link) => link.label)).size).toBe(2);
+    expect(element.querySelector('li a[aria-label="Mawish: staff dashboard (login required)"]')).not.toBeNull();
+    expect(mawish.links.map((link) => link.text)).toEqual(['Landing', 'Dashboard (login)']);
+  });
+
+  it('should show captions only for the links that define one', () => {
+    const captions = Array.from(element.querySelectorAll('a[aria-label^="Mawish:"] span'), (span) => span.textContent!.trim());
+    const otherCaptions = element.querySelectorAll('a[aria-label^="Difruti:"] span, a[aria-label^="AdminPro:"] span');
+
+    expect(captions).toEqual(['Landing', 'Dashboard (login)']);
+    expect(otherCaptions.length).toBe(0);
+  });
+
   it('should only reference https links and images that exist as webp', () => {
     for (const work of component.myWorks) {
       expect(work.url).toMatch(/^https:\/\//);
