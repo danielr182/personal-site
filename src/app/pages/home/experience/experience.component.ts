@@ -25,7 +25,7 @@ export class ExperienceComponent {
       isCollapsed: false,
       jobTitle: 'Partner · Product & Full-Stack Engineer',
       startMonth: 'Jan',
-      startYear: '2024',
+      startYear: '2026',
       technologies: ['Next.js 16', 'React 19', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker Compose', 'MQTT', 'Whisper', 'LLM agents'],
     },
     {

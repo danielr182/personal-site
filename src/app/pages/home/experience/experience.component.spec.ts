@@ -61,7 +61,7 @@ describe('ExperienceComponent', () => {
     );
 
     expect(periods).toEqual([
-      'Jan 2024 – Present',
+      'Jan 2026 – Present',
       'Aug 2024 – Nov 2026',
       'Jul 2021 – Oct 2023',
       'Jul 2019 – Jun 2021',
